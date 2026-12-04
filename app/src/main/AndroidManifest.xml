@@ -125,6 +125,33 @@
                 android:value="true" />
         </service>
 
+        <service
+            android:name=".service.GlyphFlashlightService"
+            android:exported="true"
+            android:foregroundServiceType="specialUse">
+            <intent-filter>
+                <action android:name="com.better.nothing.music.vizualizer.action.GLYPH_FLASHLIGHT_START" />
+                <action android:name="com.better.nothing.music.vizualizer.action.GLYPH_FLASHLIGHT_STOP" />
+            </intent-filter>
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Independent Glyph flashlight" />
+        </service>
+
+        <service
+            android:name=".service.GlyphFlashlightTileService"
+            android:exported="true"
+            android:icon="@drawable/ic_qs_tile_idle"
+            android:label="Glyph Flashlight"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.service.quicksettings.ACTIVE_TILE"
+                android:value="true" />
+        </service>
+
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"
